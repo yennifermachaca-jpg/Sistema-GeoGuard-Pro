@@ -1,0 +1,21 @@
+GEOGUARD PRO - MODULO DE USUARIOS
+
+1. Haz copia de seguridad de C:\xampp\htdocs\sistema_gps_remoto.
+2. Copia auth.php, registro.php, login.php y logout.php en la carpeta principal:
+   C:\xampp\htdocs\sistema_gps_remoto\
+3. NO reemplaces api/conexion.php ni index.php todavía.
+4. Abre http://localhost/sistema_gps_remoto/registro.php y crea una cuenta.
+5. El registro publico solo crea rol 'usuario'; no permite escoger admin.
+6. Accede por http://localhost/sistema_gps_remoto/login.php.
+
+PROTEGER index.php:
+Antes de cualquier HTML, al inicio de index.php, agrega:
+require_once __DIR__ . '/auth.php';
+require_login();
+
+Si el archivo ya comienza con <?php, pega esas dos lineas justo despues de esa etiqueta.
+No agregues una segunda etiqueta PHP dentro de un bloque ya abierto.
+
+NOTA DE COMPATIBILIDAD:
+auth.php busca una conexion MySQLi creada como variable global al incluir api/conexion.php.
+Si al probar aparece 'No se encontro una conexion MySQLi', comparte el contenido de api/conexion.php ocultando la contraseña y ajustaremos ese punto. El modulo requiere PHP con MySQLi y mysqlnd (get_result).
